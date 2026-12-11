@@ -12,6 +12,7 @@ quality:
 inputs:
   sensor_jsons:
     - data/raw/sensor_001.json
+    - data/raw/sensor_002.json
   lab_csv: data/raw/lab_results.csv
   event_jsons:
     - data/raw/event_001.json
