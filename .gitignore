@@ -66,3 +66,4 @@ working esa files/
 li-clay-ai/
 *.egg-info/
 note_esa.txt
+data/raw_db/*.db
