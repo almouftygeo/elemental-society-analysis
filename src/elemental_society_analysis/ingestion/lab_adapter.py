@@ -1,10 +1,10 @@
 import csv
 import json
 import re
-import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .ids import deterministic_id
 from .canonical import CensorFlag, LabResult, QualityStatus
 
 
@@ -29,7 +29,13 @@ class LabCSVAdapter:
                     raw = row.get(analyte_col, "")
                     value, flag, dl = self._parse_value(raw)
                     results.append(LabResult(
-                        result_id=str(uuid.uuid4()),
+                        result_id=deterministic_id(
+                            "LAB",
+                            row.get("sampling_point_id", "UNKNOWN"),
+                            row["sample_id"],
+                            analyte_col,
+                            row["sample_time"],
+                        ),
                         sample_id=row["sample_id"],
                         sampling_point_id=row.get("sampling_point_id", "UNKNOWN"),
                         analyte=analyte_col,

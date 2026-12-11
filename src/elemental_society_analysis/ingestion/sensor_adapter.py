@@ -1,7 +1,7 @@
 import json
-import uuid
 from datetime import datetime, timezone
 
+from .ids import deterministic_id
 from .canonical import SensorRecord
 
 
@@ -18,7 +18,12 @@ class SensorAdapter:
             raise ValueError(f"Missing required fields: {sorted(missing)}")
 
         return SensorRecord(
-            measurement_id=str(uuid.uuid4()),
+            measurement_id=deterministic_id(
+                "SENSOR",
+                payload["tag"],
+                payload["time"],
+                payload.get("equipment", "UNKNOWN"),
+            ),
             sensor_id=payload["tag"],
             equipment_id=payload.get("equipment", "UNKNOWN"),
             value=float(payload["value"]),
